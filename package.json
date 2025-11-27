@@ -1,0 +1,21 @@
+{
+  "name": "image-classifier",
+  "version": "1.0.0",
+  "description": "A full-stack demo that exposes a TensorFlow-powered image classifier over a FastAPI backend with a React (Vite) frontend. The backend loads a pre-trained MobileNetV2 model (ImageNet weights) to classify uploaded images, while the frontend lets users drag & drop a photo and view the top predictions.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently -k -p \"[{name}]\" -c \"cyan,magenta\" \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "py -m pip install -r backend/requirements.txt && py -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --reload",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "postinstall": "npm install --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "preview": "npm run preview --prefix frontend"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
